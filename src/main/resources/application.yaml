@@ -1,0 +1,12 @@
+spring:
+  application.name: ss-demo2
+#  docker.compose.skip.in-tests: false
+#  #  jpa.open-in-view: false
+#  datasource:
+#    url: jdbc:postgresql://localhost/${POSTGRES_DB}
+#    username: ${POSTGRES_USER}
+#    password: ${POSTGRES_PASSWORD}
+  security.user:
+    name: Vasya
+    password: qwerty123
+    roles: ADMIN,USER
