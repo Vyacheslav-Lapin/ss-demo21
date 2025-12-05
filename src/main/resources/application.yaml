@@ -1,12 +1,23 @@
+server.port: 8090
+
 spring:
-  application.name: ss-demo2
-#  docker.compose.skip.in-tests: false
-#  #  jpa.open-in-view: false
-#  datasource:
-#    url: jdbc:postgresql://localhost/${POSTGRES_DB}
-#    username: ${POSTGRES_USER}
-#    password: ${POSTGRES_PASSWORD}
-  security.user:
-    name: Vasya
-    password: qwerty123
-    roles: ADMIN,USER
+    application.name: ss-demo2
+    datasource:
+        url: "jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE"
+    jpa:
+        show-sql: true
+        defer-datasource-initialization: true
+        hibernate.ddl-auto: create-drop
+        #    security.user:
+#        name: user
+#        password: password
+#        roles: ADMIN,USER
+        #  docker.compose.skip.in-tests: false
+        #  #  jpa.open-in-view: false
+        #  datasource:
+        #    url: jdbc:postgresql://localhost/${POSTGRES_DB}
+        #    username: ${POSTGRES_USER}
+        #    password: ${POSTGRES_PASSWORD}
+#    security.user:
+#        name: Vasya
+#        password: qwerty123

@@ -26,16 +26,22 @@ class AboutTest {
   @DisplayName("about endpoint works correctly")
   void aboutEndpointWorksCorrectlyTest() {
     mockMvc.perform(get("/about"))
-        .andExpect(status().isOk())
-        .andExpect(content().string("Lorem ipsum dolor sit amet"));
+           .andExpect(status().isOk())
+           .andExpect(content().string("Lorem ipsum dolor sit amet"));
   }
 
   @Test
   @SneakyThrows
-  void greetingTest() {
+  void greetingReturnsHelloAndUsername() {
     mockMvc.perform(get("/greeting")
                         .with(user("Vasya")))
-        .andExpect(status().isOk())
-        .andExpect(content().string("Hello, Vasya!"));
+           .andExpect(status().isOk())
+           .andExpect(content().string("Hello, Vasya!"));
+  }
+
+  @Test
+  void greetingWhenUnauthenticatedUserReturns401() throws Exception {
+    mockMvc.perform(get("/greeting"))
+           .andExpect(status().isUnauthorized());
   }
 }
