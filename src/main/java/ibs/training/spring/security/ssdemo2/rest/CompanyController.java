@@ -56,7 +56,7 @@ public class CompanyController {
     public CompanyDto create(
             @RequestBody CompanyDto newCompany,
             @RequestParam("user-id") long userId
-                            ) {
+    ) {
         var company = companyDtoConverter.toDomain(newCompany);
         Company companySave = companyService.createCompany(company, userId);
         return companyDtoConverter.toDto(companySave);
@@ -83,7 +83,7 @@ public class CompanyController {
     public OrderDto createOrder(
             @PathVariable("id") long companyId,
             @RequestBody OrderDto orderDto
-    ) {
+                               ) {
         Order order = orderDtoConverter.toDomain(orderDto);
         Order orderSave = companyService.createOrder(companyId, order);
         return orderDtoConverter.toDto(orderSave);

@@ -1,9 +1,7 @@
 package ibs.training.spring.security.ssdemo2.security;
 
 import ibs.training.spring.security.ssdemo2.model.User;
-import jakarta.annotation.Nullable;
-import lombok.NonNull;
-import lombok.Value;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -11,13 +9,12 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.Locale;
 
-@Value
+@RequiredArgsConstructor
 public class UserDetailsAdapter implements UserDetails {
 
   @SuppressWarnings("java:S1948")
-  User user;
+  private final User user;
 
-  @NonNull
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
     return user.getRoles().stream()
@@ -26,14 +23,32 @@ public class UserDetailsAdapter implements UserDetails {
   }
 
   @Override
-  public @Nullable String getPassword() {
-    return user.getPassword();
-  }
-
-  @NonNull
-  @Override
   public String getUsername() {
     return user.getLogin();
   }
 
+  @Override
+  public String getPassword() {
+    return user.getPassword();
+  }
+
+  @Override
+  public boolean isAccountNonExpired() {
+    return true;
+  }
+
+  @Override
+  public boolean isAccountNonLocked() {
+    return true;
+  }
+
+  @Override
+  public boolean isCredentialsNonExpired() {
+    return true;
+  }
+
+  @Override
+  public boolean isEnabled() {
+    return true;
+  }
 }

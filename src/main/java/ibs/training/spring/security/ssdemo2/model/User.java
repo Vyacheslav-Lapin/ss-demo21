@@ -15,8 +15,8 @@ import lombok.Setter;
 
 import java.util.List;
 
-@Setter
 @Getter
+@Setter
 @Entity
 @SequenceGenerator(
     name = "user_seq_gen",
@@ -29,16 +29,12 @@ public class User {
   @Id
   @GeneratedValue(generator = "user_seq_gen")
   private long id;
-
   @Column
   private String login;
-
   @Column
   private String password;
-
   @ElementCollection
   private List<String> roles;
-
   @JoinTable(name = "user_company")@ManyToMany(cascade = CascadeType.ALL)
   private List<Company> companies;
 
